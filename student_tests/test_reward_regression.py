@@ -19,9 +19,23 @@ from rlvr.verifiers import verify_final_line, weak_verifier
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: +12", "12", False),
+    ("   Đáp số: 12", "12", False),
+    ("Đáp số: 12\nĐáp số: 12", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Có thể là 5 hoặc 12", "12", False),
+    ("Đáp số: 12.", "12", False),
+    ("Đáp số: -0", "0", False),
+    ("Đáp số:\t125", "125", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Dùng ký tự tab (\\t) thay cho một dấu cách ASCII sau nhãn Đáp số: khiến weak_verifier vẫn bắt được số 125 ở cuối nhưng sai hợp đồng định dạng C1.",
+    "text": "Đáp số:\t125",
+    "answer": "125",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
